@@ -77,7 +77,7 @@ If none of these quite work for you, feel free to make your own. If you're using
 
 > We're honoured that you're interested in us! If you're not in CS, make your own! Webrings are a fantastic way to find new people, and don't take much technical skill to create.
 
-#### _Do you accept alumni and post-grad students?_
+#### _Do you accept alumni students?_
 
 > Yep, as long as you studied Computer Science or are currently studying it
 
