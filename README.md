@@ -23,6 +23,8 @@
    ```
 3. Submit a Pull Request! We'll try to review as fast as we can.
 
+👉 Not sure what it should look like? Check the [example pull request](https://github.com/erenworld/teknetwork/pull/1).
+
 ## Widget template
 
 
