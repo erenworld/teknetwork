@@ -1,18 +1,183 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teknetwork</title>
-  <link rel="stylesheet" href="src/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+  <link href="./css/output.css" rel="stylesheet" />
+
+  <!-- prevent visible alpinejs page reloading -->
+  <style>
+    [x-cloak] {
+      display: none;
+    }
+  </style>
+
+  <!-- SEO Meta Tags -->
+  <title>CS Webring</title>
+  <meta name="description" content="A webring for Computer Science students and alumni at Epitech.">
+  <meta name="keywords" content="webring, Epitech, Computer Science, CS, personal websites, student portfolio">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teknetwork.vercel.app/">
+  <meta property="og:title" content="CS Webring">
+  <meta property="og:description"
+    content="A webring for Computer Science students and alumni at Epitech.">
+  <meta property="og:image" content="https://teknetwork.vercel.app/webAssets/og.png">
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://teknetwork.vercel.app/">
+  <meta property="twitter:title" content="CS Webring">
+  <meta property="twitter:description"
+    content="A webring for Computer Science students and alumni at Epitech.">
+  <meta property="twitter:image" content="https://teknetwork.vercel.app/webAssets/og.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./webAssets/favicon.svg">
+  <link rel="icon" type="image/png" href="./webAssets/favicon.png">
+
+  <!-- JS sources -->
+  <script src="//unpkg.com/alpinejs" defer></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- ↓↓↓ OPEN THIS GUY UP ↓↓↓ -->
+  <script>
+    const webringData = {
+      "sites": [
+        // ↑ ADD YOUR SITE ABOVE ↑
+        // https://github.com/erenworld/teknetwork
+      ]
+    };
+  </script>
+  <!-- ↑↑↑ -->
+  <script src="./javascript/helpers.js"></script>
+  <script src="./javascript/script.js"></script>
+  <script src="./javascript/d3-ring-chart.js"></script>
 </head>
 
-<body class="bg-[#19202F] tracking-tighter">
-  <div id="app"></div>
-  <script type="module" src="/index.js"></script>
+<body class="bg-epi-light">
+  <main class=" text-epi-ink px-2 py-6 sm:p-6 sm:min-h-[100vh] sm:w-[100vw] overflow-x-hidden">
+    <header class="hidden sm:block">
+      <img src="webAssets/logoOnWhite.svg" alt="Epitech CS Webring" />
+    </header>
+    <div class="sm:hidden fixed top-6 left-0 w-full px-2">
+      <input type="text" id="search-mobile" placeholder="Search by name, year, company or url..."
+        class=" w-full font-latinMonoCaps px-4 py-2 border border-epi-blue rounded-none" />
+    </div>
+    <div class="w-full sm:w-3/5 lg:w-2/5">
+      <p class="hidden sm:block font-latinRoman mt-10 leading-tight">
+        Welcome to the webring of students studying CS at
+        <a class="text-epi-blue underline" href="https://www.epitech.eu/" target="_blank">Epitech</a>. This is an ongoing project to document one of the most talented student bodies in the world,
+        all while making them more visible to the public.
+      </p>
+      <p class="hidden sm:block font-latinRoman mt-4 leading-tight">
+        If you're one of us, we welcome you with open arms
+        (or in this case, open
+        <a class="text-epi-blue underline" href="https://github.com/erenworld/teknetwork">open PRs</a>).
+      </p>
+      <div>
+        <div class="grid grid-cols-12 sm:grid-cols-8 gap-3 sm:gap-6 mb-6 mt-16">
+          <span
+            class="col-span-5 sm:col-span-3 text-left font-latinRomanDunhillOblique text-epi-blue text-lg italic">NAME</span>
+          <span
+            class="col-span-2 sm:col-span-1 text-right font-latinRomanDunhillOblique text-epi-blue text-lg italic">YEAR</span>
+          <span
+            class="hidden sm:block sm:col-span-2 text-left font-latinRomanDunhillOblique text-epi-blue text-lg italic">COMPANY</span>
+          <span
+            class="col-span-5 sm:col-span-2 text-left font-latinRomanDunhillOblique text-epi-blue text-lg italic">URL</span>
+        </div>
+        <div class="w-full flex-flex-col space-y-1 text-sm sm:text-base mb-24 sm:mb-0" id="webring-list">
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden fixed bottom-0 right-0 z-10 w-full p-6 lg:w-1/2 sm:flex flex-col space-y-2">
+      <input type="text" id="search" placeholder="Search by name, year, company or url..."
+        class="font-latinMonoCaps px-4 py-2 border border-epi-blue/40" />
+      <div id="webring-chart" class="border border-epi-blue/40">
+        <div id="chart-container" class="h-[24rem] lg:h-[32rem]"></div>
+      </div>
+    </div>
+
+    <footer x-data="{ open: true }"
+      class="fixed bottom-0 left-0 w-full sm:hidden bg-white border-t border-epi-ink pt-4 pb-3 px-2">
+      <div @click="open = ! open" class="flex justify-between">
+        <button class="font-latinMonoRegular text-epi-ink flex space-x-2 items-center">
+          <img src="webAssets/icons/expand.svg" alt="Expand info symbol" />
+          <span x-text="open ? 'CLOSE' : 'MORE INFO'"></span>
+        </button>
+        <div class="flex space-x-4 leading-none">
+          <a href="https://en.wikipedia.org/wiki/Webring"
+            class="font-latinMonoCondOblique text-epi-blue underline italic">what's a webring?</a>
+          <a href="https://github.com/erenworld/teknetwork?tab=readme-ov-file#join-the-webring"
+            class="font-latinMonoCondOblique text-epi-blue underline italic">how can i join?</a>
+        </div>
+      </div>
+
+      <div x-show="open" class="w-full mt-8 mb-6">
+        <p class="w-full font-latinMonoRegular leading-none">
+          We are computer science students and alumni studying at <a class="text-epi-blue underline"
+            href="https://www.epitech.eu/">Epitech</a>. If you're one of us, we welcome you with open arms. (Or in this case, open
+          <a class="text-epi-blue underline" href="https://github.com/erenworld/teknetwork">open PRs</a>).
+        </p>
+        <div id="webring-chart-mobile" class="w-full border border-epi-ink mt-4">
+          <div id="chart-container-mobile" class="h-[12rem]"></div>
+        </div>
+      </div>
+
+      <img src="webAssets/logoOnWhite.svg" class="mt-2 h-6" alt="Epitech CS Webring" />
+    </footer>
+
+    <div class="hidden sm:flex fixed top-6 right-6 flex-col itembs-end leading-none z-10">
+      <a href="https://en.wikipedia.org/wiki/Webring"
+        class="font-latinMonoCondOblique text-epi-blue underline italic">what's a webring?</a>
+      <a href="https://github.com/erenworld/teknetwork?tab=readme-ov-file#join-the-webring"
+        class="font-latinMonoCondOblique text-epi-blue underline italic">how can i join?</a>
+    </div>
+
+    <div class="fixed -top-4 sm:-top-12 -right-80 sm:-right-96 -z-10">
+      <pre class="font-lion leading-tight sm:text-[1.25rem] sm:leading-[1.51rem] text-epi-blue/30">
+      ░░░░      ░░                                                         ░░░░░░░░░░░░                                                                                                                           
+      ░░░░░░   ░░░░                                    ░░░░░░░░░░░░░░░░░                                                         ░░░░░░░░░░░░                              
+         ░░░░░░░░░░                              ░░░░░░░░░░░░░░░░░                                                      ░░░░░░░░░░░░░░░░░░░░░            
+      ░░░░░░░░░░░                                                   ░░░░░░░░░░   ░░                                       ░░░░░░░░░░░░░░░░░░░░░░░░░░░
+      ░░░░░░░░░░░            ░░░░░░░░░░         ░░░░░░░░░░   ░░░                                 ░░░░░░░░░░░░░░░░░░░░░░░░░░░   
+                  ░░░░░░░░            ░░░░░░░░░         ░░░░░░░░░   ░░░░░                           ░░░░░░░░░░░░░░░░░░░░░░░░░            
+                        ░░░░░░░                              ░░░░░░░░░░░░      ░░░░░░░                     ░░░░░░░░░░░░░░░░░░                                    
+                           ░░░░░░░░                           ░                              ░░░░░░░░░                  ░░░░░░░                           ░░░                                    
+                                 ░░░░░░░░░                                       ░░░░░░░░░░░░░                  ░░░░░░                                                                           
+                                       ░░░░░░░░░░                     ░░░░░░░░░░░░░░░░                  ░░░░                                                                                 
+         ░░░░                     ░░░░░░░░░░░░      ░░░░░░░░░░░░░░░░░                     ░░░░         ░░░                                                               
+         ░░░░░░                        ░░░░░░░░   ░░░░░░░░░░░░░░░░░░                        ░░░░   ░░░░░░                                                            
+   ░░░░░░░░░                           ░░░░░   ░░░░░░░░░░░░░░░░░░░                           ░░░░░░░░                                                                  
+   ░░░░░░░░░░░                                    ░░░░░░░░░░░░░░░░░░░░                              ░░░░░░                                                                     
+         ░░░░░░░░░░░░░░░░░░░░   ░░░░░░░░░░░░░░░░░░░░                     ░░░░░░░░░░                                                                  
+         ░░░░░░░░░░░░░░░░░░░░   ░░░░░░░░░░░░░░░░   ░░░                  ░░░░░░░░░░░                                                                  
+         ░░░░░   ░░░░░░░░░░░░░░░   ░░░░░░░░░░               ░░░                        ░░░░░░░░░░                                                                     
+                                                                        ░░         ░░░░░░░░░░░░░░                                    ░░░░░                                                                     
+                                                                                    ░░░░░░░░░░░░░░░░                                    ░░░                                                                        
+                                                                                    ░░░░░░░░░░░░░░░░░                              ░░░░                                                                        
+                                                               ░░░░░░░░      ░░░░░░░░░░░░░░░                        ░░░░                                                                           
+                        ░░░░░                     ░░░░░░░░░░░               ░░░░░░░░░░░░░            ░░░░                                                                              
+                     ░░░░░░░                  ░░░░░░░░░    ░░░░░░░░░░░░░░░░░░░░░░░░░░                                                                                 
+                        ░░░░░░░               ░░░░░░░    ░░░░░░░░░░░░░░░░░░░░░░░                                                                                                
+            ░░░░░░░░░░░               ░░░░░░░    ░░░░░░░░░░░░░░░░░░░░░                                                                                                      
+            ░   ░░░░░░░░░░░░░░░░░░░░░    ░░░░░░░░░░░░░░░░░░░░                                                                                                         
+                  ░░░░░░░░░░░░░░░░░░░░░    ░░░░░░░░░░░░░░░░░                                                                                                                  
+                        ░░░░░         ░░░░                              ░░░░░░░░░░░░                                                                                                                           
+                                                                                                   ░░░░░░░░░░░                                                                                                                     
+                                                                                                               ░░░░░░░░░                                                                                                               
+                                                                        ░░░░                     ░░░░░░░░░                                                                                                                     
+                                                                     ░░░░░░░░░░░░░░░░░                                                                                                                                 
+                                                               ░░░░░░░░░░░░░░░░                                                                                                                                          
+                                                            ░░░░░░░░░░░░░░░                                                                                                                                                
+                                                               ░░░░░░░░░░░░░                                                                                                                                                   
+                                                                  ░░░░░░░   ░░░                                                                                                                                                      
+                                                                  ░░░░░                  
+   
+    </pre>
+    </div>
+  </main>
 </body>
 
 </html>
