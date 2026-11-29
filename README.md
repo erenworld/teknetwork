@@ -3,7 +3,7 @@
 ![GitHub stars](https://img.shields.io/github/stars/erenworld/teknetwork.svg?style=social)
 
 <figure>
-  <img src="./webAssets/og.png" alt="Epitech CS Webring">
+  <img src="./webAssets/screen.png" alt="Epitech CS Webring">
   <figcaption style="text-align: center; font-style: italic;">
     A webring for Computer Science students and alumni at Epitech. If you're one of us, we welcome you with open arms. Visit our live site <a href="https://teknetwork.vercel.app">here</a>.
   </figcaption>
