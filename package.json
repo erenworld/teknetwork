@@ -1,4 +1,9 @@
 {
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i css/input.css -o css/output.css",
+    "build": "npm run build:css && rm -rf dist && mkdir -p dist && cp -R index.html css javascript webAssets icon.black.svg icon.white.svg icon.blue.svg dist/"
+  },
   "devDependencies": {
     "tailwindcss": "^3.4.15"
   }
